@@ -1,0 +1,14 @@
+{
+  "name": "mikhuov",
+  "private": true,
+  "workspaces": [
+    "sveltekit-app",
+    "studio"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w sveltekit-app\" \"npm run dev -w studio\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
