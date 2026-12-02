@@ -1,0 +1,4 @@
+package-lock.json
+sveltekit-app/static/
+sveltekit-app/src/lib/sanity/sanity.types.ts
+studio/schema.json

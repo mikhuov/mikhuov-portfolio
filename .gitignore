@@ -29,3 +29,9 @@ studio/.sanity
 # OS
 .DS_Store
 Thumbs.db
+
+# Sanity TypeGen input
+studio/schema.json
+
+# Brainstorm mockups
+.superpowers/

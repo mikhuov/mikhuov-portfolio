@@ -1,20 +1,26 @@
 {
-  "name": "studio",
-  "private": true,
-  "scripts": {
-    "dev": "sanity dev",
-    "build": "sanity build",
-    "deploy": "sanity deploy"
-  },
-  "dependencies": {
-    "@sanity/vision": "^6.25.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "sanity": "^6.25.0",
-    "styled-components": "^6.1.18"
-  },
-  "devDependencies": {
-    "@types/react": "^19.2.14",
-    "typescript": "~6.0"
-  }
+	"name": "studio",
+	"private": true,
+	"scripts": {
+		"dev": "sanity dev",
+		"build": "sanity build",
+		"deploy": "sanity deploy",
+		"check": "tsc --noEmit",
+		"lint": "eslint .",
+		"typegen": "sanity schema extract --path schema.json --force && sanity typegen generate"
+	},
+	"dependencies": {
+		"@sanity/vision": "^6.25.0",
+		"react": "^19.2.4",
+		"react-dom": "^19.2.4",
+		"sanity": "^6.25.0",
+		"styled-components": "^6.1.18"
+	},
+	"devDependencies": {
+		"@sanity/eslint-config-studio": "^7.0.0",
+		"@types/react": "^19.2.14",
+		"eslint": "^10.16.0",
+		"typescript": "~6.0"
+	},
+	"type": "module"
 }

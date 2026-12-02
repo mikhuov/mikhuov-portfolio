@@ -1,14 +1,22 @@
 {
-  "name": "mikhuov",
-  "private": true,
-  "workspaces": [
-    "sveltekit-app",
-    "studio"
-  ],
-  "scripts": {
-    "dev": "concurrently \"npm run dev -w sveltekit-app\" \"npm run dev -w studio\""
-  },
-  "devDependencies": {
-    "concurrently": "^9.2.1"
-  }
+	"name": "mikhuov",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"sveltekit-app",
+		"studio"
+	],
+	"scripts": {
+		"dev": "concurrently \"npm run dev -w sveltekit-app\" \"npm run dev -w studio\"",
+		"build": "npm run build --workspaces",
+		"check": "npm run check --workspaces",
+		"lint": "prettier --check . && npm run lint --workspaces",
+		"format": "prettier --write .",
+		"typegen": "npm run typegen -w studio"
+	},
+	"devDependencies": {
+		"concurrently": "^9.2.1",
+		"prettier": "^3.10.1",
+		"prettier-plugin-svelte": "^4.2.0"
+	}
 }
