@@ -1,0 +1,376 @@
+@layer tokens, reset, base, layout, shared;
+
+@font-face {
+	font-family: 'Libre Franklin';
+	src: url('/fonts/libre-franklin-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Libre Franklin';
+	src: url('/fonts/libre-franklin-latin-ext.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+
+@layer tokens {
+	:root {
+		color-scheme: light;
+
+		--paper: #fff;
+		--ink: #20201f;
+		--muted: #62625f;
+		--line: #d7d7d2;
+		--orange: #ef7035;
+		--orange-light: #fff0e8;
+		--violet: #5143d9;
+		--violet-light: #efedff;
+		--dots: #20201f12;
+		--stock: #f7f2e7;
+		--stock-edge: #e9e1cf;
+		--leader: #9d9a90;
+
+		--font: 'Libre Franklin', Arial, sans-serif;
+		--mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+		--font-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+		--text-xs: 0.75rem;
+		--text-sm: 0.875rem;
+		--text-base: 1rem;
+		--text-md: 1.125rem;
+		--text-lg: 1.4rem;
+		--text-card-body: 0.95rem;
+		--text-card: clamp(1.5rem, 2.3vw, 2.1rem);
+		--text-card-title: 2.25rem;
+		--text-page: clamp(3rem, 7vw, 6rem);
+		--text-title: clamp(2rem, 4vw, 3.8rem);
+		--text-section: clamp(2.4rem, 5vw, 4.6rem);
+		--text-display: clamp(4rem, 9.3vw, 8.5rem);
+		--text-card-headline: clamp(2rem, 4.5vw, 4rem);
+
+		--weight-medium: 550;
+		--weight-semibold: 650;
+		--weight-bold: 750;
+		--weight-heavy: 800;
+		--weight-black: 900;
+
+		--leading-tight: 0.96;
+		--leading-heading: 1.05;
+		--leading-snug: 1.55;
+		--leading-body: 1.65;
+		--tracking-tight: -0.065em;
+		--tracking-snug: -0.03em;
+		--tracking-label: 0.1em;
+
+		--space-1: 0.25rem;
+		--space-2: 0.5rem;
+		--space-3: 0.75rem;
+		--space-4: 1rem;
+		--space-5: 1.25rem;
+		--space-6: 1.5rem;
+		--space-8: 2rem;
+		--space-10: 2.5rem;
+		--space-12: 3rem;
+		--space-16: 4rem;
+		--space-20: 5rem;
+
+		--gutter: clamp(1.25rem, 4.7vw, 5rem);
+		--content: 80rem;
+		--reading: 44rem;
+		--measure-short: 25rem;
+		--profile-width: 24rem;
+		--rule: 1px;
+		--rule-medium: 1.5px;
+		--rule-heavy: 2px;
+		--pill: 999px;
+		--radius-card: 0.875rem;
+		--radius-inner: 0.45rem;
+		--logo-width: 7.25rem;
+		--company-logo-height: 1.25rem;
+		--company-logo-title: clamp(2.5rem, 6vw, 4.5rem);
+		--dots-size: 20px;
+		--control-height: 2.75rem;
+		--focus-width: 3px;
+		--focus-offset: 4px;
+
+		--shadow-small: 4px 4px 0 var(--ink);
+		--shadow: 8px 8px 0 var(--ink);
+		--shadow-large: 14px 14px 0 var(--ink);
+		--shadow-card:
+			0 0 0 1px var(--stock-edge), 0 1px 0 rgb(0 0 0 / 0.06),
+			0 22px 34px -20px color-mix(in srgb, var(--ink) 50%, transparent);
+		--lift: -0.4rem;
+
+		--duration-fast: 180ms;
+		--duration-slow: 600ms;
+		--duration-flow: 1600ms;
+		--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	/* Breakpoints used across the site: 1050px, 850px and 620px (phones). */
+	@media (max-width: 850px) {
+		:root {
+			--text-display: clamp(4rem, 12vw, 7rem);
+		}
+	}
+
+	@media (max-width: 620px) {
+		:root {
+			--text-display: clamp(3.2rem, 12.5vw, 5rem);
+			--text-page: clamp(2.5rem, 11vw, 3.5rem);
+			--text-card-headline: 2.8rem;
+		}
+	}
+}
+
+@layer reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	body,
+	h1,
+	h2,
+	h3,
+	p,
+	ul,
+	ol,
+	dl,
+	dd,
+	figure,
+	blockquote {
+		margin: 0;
+	}
+
+	button,
+	a {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	img,
+	svg {
+		display: block;
+		max-width: 100%;
+	}
+
+	img {
+		height: auto;
+	}
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: var(--space-8);
+	}
+
+	body {
+		background: var(--paper);
+		color: var(--ink);
+		font-family: var(--font);
+		font-size: var(--text-base);
+		line-height: var(--leading-body);
+		overflow-wrap: break-word;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	::selection {
+		background: var(--orange);
+		color: var(--ink);
+	}
+
+	a {
+		color: inherit;
+		text-underline-offset: var(--space-1);
+	}
+
+	:focus-visible {
+		outline: var(--focus-width) solid var(--violet);
+		outline-offset: var(--focus-offset);
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-weight: var(--weight-black);
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-tight);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			transition: none !important;
+			animation: none !important;
+		}
+
+		::view-transition-group(*),
+		::view-transition-old(*),
+		::view-transition-new(*) {
+			animation: none !important;
+		}
+	}
+}
+
+/* Layout classes arrange their children and nothing else. A component adds only what is its own. */
+@layer layout {
+	/* Children in a column. */
+	.stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
+	/* Children in a row that wraps. */
+	.cluster {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	/* With .cluster: the first child at the start, the last at the end. */
+	.spread {
+		justify-content: space-between;
+	}
+
+	/* An intro column and a wider content column, stacked on smaller screens. */
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+		gap: var(--space-16);
+	}
+
+	/* A page section under a heavy rule. */
+	.section {
+		padding-block: var(--space-10) var(--space-20);
+		border-top: var(--rule-heavy) solid var(--ink);
+	}
+
+	@media (max-width: 850px) {
+		.split {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-10);
+		}
+
+		.section {
+			padding-bottom: var(--space-12);
+		}
+	}
+}
+
+/* Text styles and patterns used in more than one place. Everything else is scoped to its component. */
+@layer shared {
+	/* Small uppercase mono text: eyebrows, card labels, list keys. */
+	.label {
+		font-family: var(--mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-label);
+	}
+
+	.mono {
+		font-family: var(--mono);
+	}
+
+	.subheading {
+		font-size: var(--text-lg);
+		letter-spacing: var(--tracking-snug);
+	}
+
+	.intro {
+		max-width: var(--reading);
+		color: var(--muted);
+		font-size: var(--text-md);
+	}
+
+	.muted {
+		color: var(--muted);
+	}
+
+	.small {
+		font-size: var(--text-sm);
+	}
+
+	/* An image inside fills the box without cropping. */
+	.fit :where(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	/* Dot-grid paper over the element's own background colour. */
+	.dotted {
+		background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+		background-size: var(--dots-size) var(--dots-size);
+	}
+
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: var(--control-height);
+		padding: var(--space-2) var(--space-6);
+		border: var(--rule) solid currentColor;
+		border-radius: var(--pill);
+		background: transparent;
+		color: inherit;
+		font-size: var(--text-sm);
+		font-weight: var(--weight-medium);
+		text-decoration: none;
+		transition:
+			transform var(--duration-fast),
+			background var(--duration-fast),
+			color var(--duration-fast);
+	}
+
+	.pill:hover {
+		transform: translateY(-2px);
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.pill-solid {
+		border-color: var(--ink);
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.pill-solid:hover {
+		border-color: var(--orange);
+		background: var(--orange);
+		color: var(--ink);
+	}
+
+	.page-heading {
+		max-width: 56rem;
+		padding-block: var(--space-12) var(--space-10);
+	}
+
+	.page-heading .label {
+		margin-top: var(--space-10);
+	}
+
+	.page-heading h1 {
+		margin-block: var(--space-5);
+		font-size: var(--text-page);
+		line-height: var(--leading-tight);
+	}
+}

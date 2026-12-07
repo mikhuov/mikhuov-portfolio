@@ -1,15 +1,18 @@
-import {defineCliConfig} from 'sanity/cli'
+import { defineCliConfig } from 'sanity/cli';
+
+import { dataset, projectId } from './env';
 
 export default defineCliConfig({
-  api: {
-    projectId: '6kcu819j',
-    dataset: 'production'
-  },
-  deployment: {
-    /**
-     * Enable auto-updates for studios.
-     * Learn more at https://www.sanity.io/docs/studio/latest-version-of-sanity#k47faf43faf56
-     */
-    autoUpdates: true,
-  },
-})
+	api: {
+		projectId,
+		dataset
+	},
+	deployment: {
+		autoUpdates: true
+	},
+	typegen: {
+		path: '../sveltekit-app/src/**/*.{ts,svelte}',
+		schema: 'schema.json',
+		generates: '../sveltekit-app/src/lib/sanity/sanity.types.ts'
+	}
+});
