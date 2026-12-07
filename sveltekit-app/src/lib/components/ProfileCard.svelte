@@ -97,6 +97,8 @@
 		gap: var(--space-3);
 		margin-top: auto;
 		font-size: var(--text-card-body);
+		/* Light text on the violet reads thin at regular weight. */
+		font-weight: var(--weight-medium);
 		line-height: var(--leading-snug);
 	}
 
