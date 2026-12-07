@@ -145,17 +145,30 @@
 			gap: var(--space-1);
 			max-width: calc(100% - var(--gutter) * 2);
 			padding: var(--space-1);
+			/* Last resort for very large text: the links scroll inside the dock instead of spilling out. */
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
 			border: var(--rule-heavy) solid var(--ink);
 			border-radius: var(--pill);
 			background: var(--paper);
 			box-shadow: var(--shadow-small);
+			scrollbar-width: none;
 			translate: -50% 0;
+		}
+
+		.dock::-webkit-scrollbar {
+			display: none;
 		}
 
 		.dock a {
 			flex: 1 1 auto;
-			padding-inline: var(--space-4);
+			padding-inline: var(--dock-link-space);
 			white-space: nowrap;
+		}
+
+		/* The dock clips what overflows it, so the focus ring is drawn inside the link. */
+		.dock a:focus-visible {
+			outline-offset: calc(-1 * var(--focus-width));
 		}
 
 		.dock a[aria-current='page'] {

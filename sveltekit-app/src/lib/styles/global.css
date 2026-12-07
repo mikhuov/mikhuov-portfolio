@@ -100,6 +100,8 @@
 		--company-logo-title: clamp(2.5rem, 6vw, 4.5rem);
 		--dots-size: 20px;
 		--control-height: 2.75rem;
+		/* Space around each phone dock link: full on most phones, shrinking on narrow screens so all links fit. */
+		--dock-link-space: clamp(var(--space-2), 8vw - 0.9rem, var(--space-4));
 		--focus-width: 3px;
 		--focus-offset: 4px;
 
