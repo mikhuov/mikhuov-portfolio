@@ -108,9 +108,6 @@
 	h1 span {
 		display: block;
 		color: var(--orange);
-		text-shadow:
-			4px 4px 0 var(--paper),
-			8px 8px 0 var(--violet);
 	}
 
 	.lead {
