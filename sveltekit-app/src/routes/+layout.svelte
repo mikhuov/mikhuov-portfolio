@@ -2,6 +2,9 @@
 	import '@fontsource/barlow-condensed/800.css';
 	import '#lib/styles/global.css';
 
+	import { injectAnalytics } from '@vercel/analytics/sveltekit-next';
+
+	import { dev } from '$app/env';
 	import { onNavigate } from '$app/navigation';
 
 	import Footer from '#lib/components/Footer.svelte';
@@ -10,6 +13,9 @@
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+
+	// Vercel Web Analytics: a page view per navigation, grouped by route. In development it only logs.
+	injectAnalytics({ mode: dev ? 'development' : 'production' });
 
 	onNavigate((navigation) => {
 		// Smooth scrolling is for links within a page (SvelteKit leaves those to the browser). A page
